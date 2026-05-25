@@ -1,0 +1,434 @@
+/* src/style.css */
+
+:root {
+    --bg-0: #060b14;
+    --bg-1: #0a1220;
+    --bg-2: #0f172a;
+    --bg-3: #111c31;
+    --panel: rgba(10, 18, 32, 0.88);
+    --panel-2: rgba(15, 23, 42, 0.92);
+    --card: rgba(255, 255, 255, 0.04);
+    --card-border: rgba(148, 163, 184, 0.14);
+    --text-0: #f8fafc;
+    --text-1: #dbe7f5;
+    --text-2: #94a3b8;
+    --text-3: #64748b;
+    --blue-1: #60a5fa;
+    --blue-2: #3b82f6;
+    --blue-3: #2563eb;
+    --cyan-1: #67e8f9;
+    --cyan-2: #22d3ee;
+    --green-1: #34d399;
+    --green-2: #10b981;
+    --red-1: #f87171;
+    --amber-1: #fbbf24;
+    --shadow-soft: 0 14px 38px rgba(2, 8, 23, 0.22);
+    --shadow-strong: 0 22px 56px rgba(2, 8, 23, 0.32);
+    --radius-xl: 28px;
+    --radius-lg: 22px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+}
+
+/* -------------------------------------------------
+   GLOBAL
+------------------------------------------------- */
+
+html, body, [class*="css"] {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.stApp {
+    background:
+        radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.16), transparent 22%),
+        radial-gradient(circle at 88% 12%, rgba(34, 211, 238, 0.10), transparent 18%),
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.04), transparent 28%),
+        linear-gradient(180deg, #050a12 0%, #08101c 28%, #0b1422 58%, #0d1727 100%);
+    color: var(--text-0);
+}
+
+.block-container {
+    max-width: 1480px;
+    padding-top: 1rem;
+    padding-bottom: 2rem;
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+}
+
+/* ascunde bara superioară streamlit dacă vrei look mai clean */
+header[data-testid="stHeader"] {
+    background: transparent;
+}
+
+[data-testid="stToolbar"] {
+    right: 1rem;
+}
+
+.stAlert {
+    border-radius: 18px !important;
+    border: 1px solid rgba(148, 163, 184, 0.14) !important;
+    box-shadow: var(--shadow-soft);
+}
+
+div[data-testid="stMarkdownContainer"] p {
+    line-height: 1.6;
+}
+
+/* -------------------------------------------------
+   FORM / PLANNER
+------------------------------------------------- */
+
+div[data-testid="stForm"] {
+    background:
+        linear-gradient(160deg, rgba(6, 11, 20, 0.96) 0%, rgba(10, 18, 32, 0.98) 54%, rgba(15, 28, 49, 0.98) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: var(--radius-xl) !important;
+    padding: 1.25rem 1.15rem 1.1rem 1.15rem !important;
+    box-shadow: var(--shadow-strong);
+    backdrop-filter: blur(10px);
+}
+
+div[data-testid="stForm"] label[data-testid="stWidgetLabel"] p,
+label[data-testid="stWidgetLabel"] p {
+    color: var(--text-1) !important;
+    font-weight: 700 !important;
+    font-size: 0.96rem !important;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.15rem !important;
+}
+
+div[data-testid="stForm"] .stMarkdown p {
+    color: var(--text-2);
+}
+
+.planner-title {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text-0);
+    margin-bottom: 0.18rem;
+}
+
+.planner-subtitle {
+    font-size: 0.97rem;
+    color: var(--text-2);
+    line-height: 1.65;
+    margin-bottom: 1rem;
+    max-width: 42ch;
+}
+
+/* -------------------------------------------------
+   SELECTBOX
+------------------------------------------------- */
+
+div[data-baseweb="select"] {
+    margin-bottom: 0.2rem;
+}
+
+div[data-baseweb="select"] > div {
+    min-height: 56px !important;
+    border-radius: 18px !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    background: rgba(248, 250, 252, 0.97) !important;
+    box-shadow: 0 8px 20px rgba(2, 8, 23, 0.10);
+    transition: all 0.18s ease;
+}
+
+div[data-baseweb="select"] > div:hover {
+    border-color: rgba(96, 165, 250, 0.65) !important;
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.12);
+}
+
+div[data-baseweb="select"] span,
+div[data-baseweb="select"] input,
+div[data-baseweb="select"] div {
+    color: #0f172a !important;
+    font-weight: 600;
+}
+
+div[data-baseweb="select"] input::placeholder {
+    color: #64748b !important;
+    opacity: 1 !important;
+}
+
+/* meniul dropdown și search-ul */
+div[role="listbox"] {
+    background: #ffffff !important;
+    border: 1px solid #dbe7f5 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 18px 36px rgba(2, 8, 23, 0.18) !important;
+    padding: 6px !important;
+}
+
+li[role="option"] {
+    border-radius: 12px !important;
+    margin-bottom: 3px;
+    color: #0f172a !important;
+    font-weight: 600 !important;
+}
+
+li[role="option"]:hover {
+    background: #eff6ff !important;
+}
+
+li[aria-selected="true"] {
+    background: #dbeafe !important;
+    color: #1d4ed8 !important;
+}
+
+/* -------------------------------------------------
+   RADIO / ROUTE CHOICE
+------------------------------------------------- */
+
+div[role="radiogroup"] {
+    display: grid;
+    gap: 0.55rem;
+    margin-top: 0.15rem;
+}
+
+div[role="radiogroup"] > label {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #dbe2ea;
+    border-radius: 16px;
+    padding: 10px 14px;
+    margin: 0 !important;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.05);
+    transition: all 0.18s ease;
+}
+
+div[role="radiogroup"] > label:hover {
+    border-color: #93c5fd;
+    background: #f8fbff;
+    transform: translateY(-1px);
+    box-shadow: 0 12px 22px rgba(37, 99, 235, 0.08);
+}
+
+div[role="radiogroup"] p {
+    font-weight: 800 !important;
+    color: #0f172a !important;
+    letter-spacing: -0.01em;
+}
+
+div[role="radiogroup"] input:checked + div,
+div[role="radiogroup"] label:has(input:checked) {
+    border-color: rgba(37, 99, 235, 0.65) !important;
+    background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%) !important;
+    box-shadow: 0 14px 24px rgba(37, 99, 235, 0.10);
+}
+
+/* -------------------------------------------------
+   BUTTON
+------------------------------------------------- */
+
+/* SUBMIT BUTTON FIX */
+div[data-testid="stFormSubmitButton"] > button,
+div[data-testid="stForm"] button[type="submit"] {
+    width: 100% !important;
+    min-height: 52px !important;
+    border-radius: 16px !important;
+    border: 1px solid rgba(59, 130, 246, 0.35) !important;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    font-size: 0.98rem !important;
+    box-shadow: 0 14px 28px rgba(37, 99, 235, 0.24) !important;
+    transition: all 0.18s ease !important;
+}
+
+div[data-testid="stFormSubmitButton"] > button *,
+div[data-testid="stForm"] button[type="submit"] * {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+}
+
+div[data-testid="stFormSubmitButton"] > button:hover,
+div[data-testid="stForm"] button[type="submit"]:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+    box-shadow: 0 18px 32px rgba(37, 99, 235, 0.28) !important;
+}
+
+div[data-testid="stFormSubmitButton"] > button:focus,
+div[data-testid="stForm"] button[type="submit"]:focus {
+    outline: none !important;
+    box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.24),
+                0 18px 32px rgba(37, 99, 235, 0.28) !important;
+}
+
+div[data-testid="stFormSubmitButton"] > button:disabled,
+div[data-testid="stForm"] button[type="submit"]:disabled {
+    opacity: 1 !important;
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%) !important;
+    color: #ffffff !important;
+}
+button[kind="formSubmit"]:hover {
+    filter: brightness(1.04);
+    transform: translateY(-1px);
+    box-shadow: 0 18px 32px rgba(37, 99, 235, 0.28);
+}
+
+button[kind="formSubmit"]:focus {
+    outline: none !important;
+    box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.24), 0 18px 32px rgba(37, 99, 235, 0.28) !important;
+}
+
+/* -------------------------------------------------
+   SECTION HEADERS
+------------------------------------------------- */
+
+.block-title {
+    font-size: 1.52rem;
+    font-weight: 800;
+    color: var(--text-0);
+    letter-spacing: -0.03em;
+    margin-bottom: 0.15rem;
+}
+
+.block-subtitle {
+    font-size: 0.96rem;
+    color: var(--text-2);
+    line-height: 1.65;
+    margin-bottom: 0.95rem;
+    max-width: 62ch;
+}
+
+/* -------------------------------------------------
+   KPI CARDS
+------------------------------------------------- */
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 0.95rem;
+}
+
+.kpi-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.04) 100%);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 15px 15px 13px 15px;
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(6px);
+}
+
+.kpi-label {
+    font-size: 0.77rem;
+    font-weight: 800;
+    color: #93a6bf;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.38rem;
+}
+
+.kpi-value {
+    font-size: 1.34rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+}
+
+/* -------------------------------------------------
+   NOTES
+------------------------------------------------- */
+
+.info-note {
+    background: linear-gradient(180deg, rgba(37, 99, 235, 0.13) 0%, rgba(14, 165, 233, 0.10) 100%);
+    border: 1px solid rgba(96, 165, 250, 0.24);
+    border-radius: 18px;
+    padding: 13px 15px;
+    color: #dbeafe;
+    font-size: 0.93rem;
+    line-height: 1.65;
+    margin-top: 0.9rem;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+}
+
+.info-note b {
+    color: #ffffff;
+}
+
+.map-note {
+    background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.03) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 18px;
+    padding: 13px 15px;
+    color: var(--text-1);
+    font-size: 0.93rem;
+    line-height: 1.65;
+    margin-top: 0.9rem;
+    box-shadow: var(--shadow-soft);
+}
+
+.map-note b {
+    color: #ffffff;
+}
+
+/* -------------------------------------------------
+   IMAGE BLOCK
+------------------------------------------------- */
+
+[data-testid="stImage"] {
+    border-radius: 26px;
+    overflow: hidden;
+}
+
+[data-testid="stImage"] img {
+    border-radius: 26px;
+    box-shadow: 0 26px 54px rgba(2, 8, 23, 0.28);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* -------------------------------------------------
+   STREAMLIT DEFAULT ELEMENTS POLISH
+------------------------------------------------- */
+
+div[data-testid="stVerticalBlock"] > div:has(> div[data-testid="stForm"]) {
+    margin-bottom: 0.25rem;
+}
+
+div[data-testid="stHorizontalBlock"] {
+    gap: 1.2rem;
+}
+
+hr {
+    border-color: rgba(148, 163, 184, 0.14);
+}
+
+/* -------------------------------------------------
+   RESPONSIVE
+------------------------------------------------- */
+
+@media (max-width: 1200px) {
+    .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .planner-title {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 720px) {
+    .block-container {
+        padding-left: 0.8rem;
+        padding-right: 0.8rem;
+    }
+
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .planner-title {
+        font-size: 1.6rem;
+    }
+
+    .block-title {
+        font-size: 1.35rem;
+    }
+
+    div[data-testid="stForm"] {
+        padding: 1rem 0.95rem 0.95rem 0.95rem !important;
+    }
+}
